@@ -96,3 +96,23 @@ describe('pomoc przy zadaniach', () => {
     expect(p).toContain('B')
   })
 })
+
+import { EPOCHS } from './epochs'
+import { READING_SHORT } from './readings-short'
+import { FORMULAS } from './formulas'
+import { TENSES } from './tenses'
+import { VOCAB } from './vocab'
+
+describe('materiały „łatwe do zapamiętania”', () => {
+  it('każda lektura ma wersję w pigułce, a epoki wskazują istniejące lektury', () => {
+    for (const r of READINGS) expect(READING_SHORT[r.id], r.id).toBeTruthy()
+    for (const id of Object.keys(READING_SHORT)) expect(READING_BY_ID.has(id), id).toBe(true)
+    const inEpochs = EPOCHS.flatMap((e) => e.readings)
+    for (const id of inEpochs) expect(READING_BY_ID.has(id), id).toBe(true)
+    for (const r of READINGS) expect(inEpochs, r.id).toContain(r.id)
+  })
+  it('wzory, czasy i słówka mają unikalne id', () => {
+    for (const xs of [FORMULAS, TENSES, VOCAB, EPOCHS]) expect(new Set(xs.map((x) => x.id)).size).toBe(xs.length)
+    for (const t of TENSES) expect(GRAMMAR.some((l) => l.id === t.lesson), t.lesson).toBe(true)
+  })
+})

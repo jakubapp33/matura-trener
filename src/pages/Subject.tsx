@@ -11,6 +11,12 @@ const TOPIC_HINT: Record<Subject, string> = {
   angielski: 'np. same środki językowe',
 }
 
+const LEARN_HINT: Record<Subject, string> = {
+  matematyka: 'wzory i typowe zadania',
+  polski: 'epoki, lektury, pojęcia',
+  angielski: 'czasy, słówka, gramatyka',
+}
+
 export function SubjectPage() {
   const { subject } = useParams()
   const { latest, wrong } = useProgress()
@@ -36,7 +42,11 @@ export function SubjectPage() {
         </div>
       </div>
 
-      <h2>Co chcesz robić?</h2>
+      <Link to={`/nauka?p=${subject}`} className="btn primary block" style={{ marginTop: 12 }}>
+        📖 Ucz się teorii – {LEARN_HINT[subject]}
+      </Link>
+
+      <h2>Ćwicz na arkuszach</h2>
       <div className="grid2">
         <Link to={`/p/${subject}/arkusze`} className="btn mode-btn">
           <span className="ico">📄</span>

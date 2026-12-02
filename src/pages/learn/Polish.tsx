@@ -7,6 +7,9 @@ import { GUIDE_QUIZ, POLISH_GUIDE, TERMS, termQuiz } from '../../learn/polish-ex
 import { Quiz } from '../../learn/Quiz'
 import { READING_BY_ID, READINGS } from '../../learn/readings'
 import { Rich } from '../../learn/Rich'
+import { EPOCH_OF_READING } from '../../learn/epochs'
+import { Flashcards } from '../../learn/Flashcards'
+import { READING_SHORT } from '../../learn/readings-short'
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l')
 
@@ -43,6 +46,7 @@ export function ReadingList() {
                         {r.author}
                         {oral > 0 && ` · ${oral} pyt. ustne`}
                       </div>
+                      {READING_SHORT[r.id] && <div className="small" style={{ marginTop: 3 }}>{READING_SHORT[r.id][1]}</div>}
                     </div>
                     <ScoreBadge r={learn.get(`lek:${r.id}`)} />
                     <span className="chev">›</span>
@@ -62,6 +66,8 @@ export function ReadingPage() {
   const r = id ? READING_BY_ID.get(id) : undefined
   if (!r) return <Navigate to="/nauka/lektury" />
   const oral = ORAL_PL.filter((o) => o.reading === r.id)
+  const short = READING_SHORT[r.id]
+  const epoch = EPOCH_OF_READING.get(r.id)
   return (
     <div style={subjectStyle('polski')}>
       <TopBar title={r.title} />
@@ -72,10 +78,26 @@ export function ReadingPage() {
         <span className="pill">{r.genre}</span>
       </div>
       {r.note && <div className="tip">⚠️ {r.note}</div>}
-      <div className="card">
-        <h3 style={{ marginTop: 0 }}>Streszczenie</h3>
+      {short && (
+        <div className="card pill-card">
+          <h3 style={{ marginTop: 0 }}>⚡ W pigułce</h3>
+          <p style={{ marginTop: 0 }}>{short[0]}</p>
+          <div className="motto" style={{ margin: 0 }}>
+            Zapamiętaj: {short[1]}
+          </div>
+          {epoch && (
+            <Link to={`/nauka/epoki/${epoch.id}`} className="small" style={{ display: 'inline-block', marginTop: 8 }}>
+              Epoka: {epoch.name} ›
+            </Link>
+          )}
+        </div>
+      )}
+      <details className="card" open={!short}>
+        <summary>
+          <h3 style={{ display: 'inline', margin: 0 }}>Pełne streszczenie</h3>
+        </summary>
         <Rich text={r.summary} />
-      </div>
+      </details>
       <div className="card">
         <h3 style={{ marginTop: 0 }}>Bohaterowie</h3>
         <div className="rich">
@@ -139,11 +161,11 @@ export function ReadingPage() {
 export function TermsPage() {
   const learn = useLearn()
   const [group, setGroup] = useState(TERMS[0].id)
-  const [mode, setMode] = useState<'list' | 'quiz'>('list')
+  const [mode, setMode] = useState<'list' | 'cards' | 'quiz'>('list')
   const g = TERMS.find((x) => x.id === group)!
   return (
     <div style={subjectStyle('polski')}>
-      <TopBar title="Słowniczek pojęć" />
+      <TopBar title="Słówka i pojęcia" />
       <div className="chips" style={{ flexWrap: 'wrap' }}>
         {TERMS.map((t) => (
           <button key={t.id} className={`chip${group === t.id ? ' on' : ''}`} onClick={() => setGroup(t.id)}>
@@ -154,6 +176,9 @@ export function TermsPage() {
       <div className="chips" style={{ margin: '10px 0' }}>
         <button className={`chip${mode === 'list' ? ' on' : ''}`} onClick={() => setMode('list')}>
           📖 Ucz się
+        </button>
+        <button className={`chip${mode === 'cards' ? ' on' : ''}`} onClick={() => setMode('cards')}>
+          🃏 Fiszki
         </button>
         <button className={`chip${mode === 'quiz' ? ' on' : ''}`} onClick={() => setMode('quiz')}>
           🎯 Quiz <ScoreBadge r={learn.get(`term:${group}`)} />
@@ -169,6 +194,8 @@ export function TermsPage() {
             </div>
           ))}
         </div>
+      ) : mode === 'cards' ? (
+        <Flashcards key={group} id={`term-fiszki:${group}`} cards={g.terms.map((t) => ({ front: t.term, back: t.def, extra: t.ex ? `np. ${t.ex}` : undefined }))} />
       ) : (
         <Quiz key={group} id={`term:${group}`} exercises={termQuiz(g)} limit={10} />
       )}

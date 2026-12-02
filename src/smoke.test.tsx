@@ -7,6 +7,7 @@ import { router } from './App'
 import { READINGS } from './learn/readings'
 import { GRAMMAR } from './learn/grammar'
 import { MATH } from './learn/math'
+import { EPOCHS } from './learn/epochs'
 import { db } from './db/progress'
 
 afterEach(cleanup)
@@ -24,7 +25,9 @@ async function show(path: string) {
 }
 
 const ROUTES = [
-  '/nauka', '/nauka/gramatyka', '/nauka/gramatyka/test', '/nauka/matematyka', '/nauka/lektury', '/nauka/pojecia', '/nauka/poradnik',
+  '/nauka', '/nauka?p=angielski', '/nauka?p=matematyka', '/nauka/epoki', '/nauka/wzory', '/nauka/czasy', '/nauka/slowka',
+  ...EPOCHS.map((e) => `/nauka/epoki/${e.id}`),
+  '/nauka/gramatyka', '/nauka/gramatyka/test', '/nauka/matematyka', '/nauka/lektury', '/nauka/pojecia', '/nauka/poradnik',
   '/nauka/ustna', '/nauka/ustna/polski', '/nauka/ustna/polski?q=22', '/nauka/ustna/angielski',
   ...GRAMMAR.map((l) => `/nauka/gramatyka/${l.id}`),
   ...MATH.map((m) => `/nauka/matematyka/${m.id}`),

@@ -14,6 +14,7 @@ import { GrammarLesson, GrammarList } from './pages/learn/Grammar'
 import { MathList, MathMethodPage } from './pages/learn/MathMethods'
 import { PolishGuide, ReadingList, ReadingPage, TermsPage } from './pages/learn/Polish'
 import { OralEnglish, OralHub, OralPolish } from './pages/learn/Oral'
+import { EpochList, EpochPage, FormulasPage, TensesPage, VocabPage } from './pages/learn/Easy'
 
 function Layout() {
   const tabs = [
@@ -58,6 +59,11 @@ export const router = createHashRouter([
       { path: '/egzamin/:examId/wynik', element: <ExamResult /> },
       { path: '/powtorka', element: <Review /> },
       { path: '/nauka', element: <LearnHub /> },
+      { path: '/nauka/epoki', element: <EpochList /> },
+      { path: '/nauka/epoki/:id', element: <EpochPage /> },
+      { path: '/nauka/wzory', element: <FormulasPage /> },
+      { path: '/nauka/czasy', element: <TensesPage /> },
+      { path: '/nauka/slowka', element: <VocabPage /> },
       { path: '/nauka/gramatyka', element: <GrammarList /> },
       { path: '/nauka/gramatyka/:id', element: <GrammarLesson /> },
       { path: '/nauka/matematyka', element: <MathList /> },

@@ -789,3 +789,165 @@ h2 .badge,
   padding: 10px 12px;
   margin-top: 10px;
 }
+
+/* ── Nauka: przełącznik przedmiotów, fiszki, wzory, epoki ── */
+.subject-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  padding: 4px;
+  margin-bottom: 6px;
+}
+.subject-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 4px;
+  border-radius: calc(var(--radius) - 4px);
+}
+.subject-switch button.on {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--subject);
+}
+.subject-switch .badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--subject);
+  border-radius: 6px;
+  padding: 2px 5px;
+}
+.chips.scroll-x {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.chips.scroll-x .chip {
+  flex: none;
+}
+.flash {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--subject, var(--accent));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.flash.flipped {
+  background: var(--surface-2);
+}
+.flash-text {
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.flash-done {
+  text-align: center;
+}
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.tl-num {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+  background: var(--subject);
+}
+.motto {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--subject);
+  background: var(--surface);
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.formula-ico {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--subject);
+  border-radius: 6px;
+  padding: 2px 7px;
+  min-width: 30px;
+  text-align: center;
+}
+.formula-f {
+  font-family: 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+  font-size: 20px;
+  margin: 4px 0 6px;
+  color: var(--subject);
+  overflow-wrap: anywhere;
+}
+.formula-ex {
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+details.card > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details.card > summary::-webkit-details-marker {
+  display: none;
+}
+details.card > summary::after {
+  content: '▾ pokaż';
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+details.card[open] > summary::after {
+  content: '▴ zwiń';
+}
+.form-table th {
+  width: 28px;
+  text-align: center;
+}
+.vocab-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.vocab-row:last-child {
+  border-bottom: 0;
+}
+.vocab-row span {
+  text-align: right;
+}
+.read-meta .pill {
+  white-space: normal;
+  max-width: 100%;
+}
